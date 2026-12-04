@@ -208,7 +208,7 @@ Everything from the session is recorded under the git-ignored `data/runs/exe01-c
 
 Each console session reads reports from a feed of its own (`<run>/feed.jsonl`), so a new session starts with no reports from earlier ones.
 
-**After one flight, restart the stack before the next.** Under the full console load (OpenClaw, dashboard), PX4's timer-driven tasks stall inside SITL shortly after the first landing ([#73](https://github.com/Pandannnnn/ARGUS/issues/73)). The console then shows "pre-flight checks failing" and `px4.log` ends with `Preflight Fail: Battery unhealthy` while the battery reads high. Stop the stack with the stop file and start `sitl_executor.sh console` again.
+**After one flight, restart the stack before the next.** Under the full console load (OpenClaw, dashboard), PX4's timer-driven tasks stall inside SITL shortly after the first landing ([#73](https://github.com/Pandannnnn/ARGUS/issues/73)). The console then shows "pre-flight checks failing" and `px4.log` ends with `Preflight Fail: Battery unhealthy` while the battery reads high. Before restarting, capture the stall state: `bash simulation/scripts/capture_px4_stall.sh "$(ls -td data/runs/exe01-console-* | head -1)"` (read-only; writes `battery_status`, `work_queue`, `perf` and per-thread `/proc` stats to a `stall-<UTC>/` folder in the run directory). Then stop the stack with the stop file and start `sitl_executor.sh console` again.
 
 ## Checks
 
